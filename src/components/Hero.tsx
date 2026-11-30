@@ -129,14 +129,18 @@ export default function Hero() {
               <div className="relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
                 
                 {/* Image Aspect Box */}
-                <div className="relative aspect-[4/4.5] w-full">
+                <div className="relative aspect-[4/4.5] w-full overflow-hidden">
                   <Image
                     src={PERSONAL_INFO.avatar}
                     alt="Yash Verma — Web Developer specializing in WordPress, React and Next.js"
                     fill
-                    sizes="(max-width: 768px) 100vw, 400px"
+                    unoptimized
                     priority
-                    className="object-cover object-top hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover"
+                    style={{
+                      objectFit: "cover",
+                      objectPosition: "center 55%",
+                    }}
                   />
                 </div>
 

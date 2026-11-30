@@ -1,3 +1,10 @@
+export interface ProjectGalleryItem {
+  title: string;
+  image: string;
+  aspectRatio?: string;
+  objectFit?: "cover" | "contain";
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -9,6 +16,8 @@ export interface Project {
   image: string;
   badge?: string;
   isPrimary?: boolean;
+  aspectRatio?: string;
+  gallery?: ProjectGalleryItem[];
 }
 
 export interface ExperienceItem {
@@ -54,7 +63,7 @@ export const PERSONAL_INFO = {
   linkedIn: "https://www.linkedin.com/in/yash-verma-webdeveloper/",
   gitHub: "https://github.com/yashuverma786",
   education: "Bachelor of Computer Administration (BCA) — IGNOU (Pursuing)",
-  avatar: "/assets/yash-verma.jpg",
+  avatar: "/assets/WhatsApp Image 2026-11-23 at 3.16.19 PM.jpeg",
   avatarSecondary: "/assets/yash-verma-2.jpg",
 };
 
@@ -127,6 +136,7 @@ export const PROJECTS: Project[] = [
     category: "Next.js / Full-Stack",
     badge: "Primary Featured Project",
     isPrimary: true,
+    aspectRatio: "aspect-[16/9]",
     stack: ["Next.js", "React", "TypeScript", "MongoDB", "Tailwind CSS"],
     description:
       "A production-oriented visa and immigration platform with dynamic country-specific content, lead management system, API integration, responsive UI, and high-performance SEO-friendly pages.",
@@ -136,7 +146,134 @@ export const PROJECTS: Project[] = [
       "Responsive, accessible mobile-first interface designed for high conversion",
       "Technical SEO architecture ensuring maximum indexability and speed"
     ],
-    image: "/assets/visaa-screenshot.png"
+    image: "/assets/visaa-screenshot.png",
+    gallery: [
+      {
+        title: "Platform Overview",
+        image: "/assets/visaa-screenshot.png",
+        aspectRatio: "aspect-[16/9]"
+      }
+    ]
+  },
+  {
+    id: "plan-my-journey",
+    title: "Plan My Journey",
+    website: "https://ez-my-travel.vercel.app/",
+    category: "Full-Stack Travel Platform",
+    badge: "Featured AI Travel Platform",
+    aspectRatio: "aspect-[16/9]",
+    stack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "REST APIs",
+      "Groq AI",
+      "Vercel"
+    ],
+    description:
+      "A full-stack travel platform featuring dynamic destinations, holiday packages, activity listings, custom trip planning, quotation management, PDF brochure generation and an AI-powered travel assistant.",
+    highlights: [
+      "Dynamic destinations catalog, curated holiday packages & bookable activity listings",
+      "Multi-step interactive custom tour builder with live quotation generation and planning",
+      "Quotation management dashboard with automated PDF travel brochure generation",
+      "AI-powered travel assistant powered by Groq AI for intelligent destination recommendations and instant planning"
+    ],
+    image: "/assets/plan-my-journey/homepage-hero.png",
+    gallery: [
+      {
+        title: "Homepage Platform Hero",
+        image: "/assets/plan-my-journey/homepage-hero.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "AI Travel Assistant",
+        image: "/assets/plan-my-journey/creative-ai-assistant.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "Interactive AI Chat",
+        image: "/assets/plan-my-journey/ai-assistant-active.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "Custom Tour Planning Builder",
+        image: "/assets/plan-my-journey/custom-tour-builder.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "Package Details & Itinerary",
+        image: "/assets/plan-my-journey/trip-detail.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "Destinations Showcase",
+        image: "/assets/plan-my-journey/destinations.png",
+        aspectRatio: "aspect-[16/9]"
+      },
+      {
+        title: "Admin & Quotations Management",
+        image: "/assets/plan-my-journey/admin-dashboard.png",
+        aspectRatio: "aspect-[16/9]"
+      }
+    ]
+  },
+  {
+    id: "trail-vista",
+    title: "Trail Vista",
+    website: "https://trailvista-demo.site.je/",
+    category: "Custom WordPress Travel Theme",
+    badge: "Custom WordPress Theme",
+    aspectRatio: "aspect-[2/1]",
+    stack: ["WordPress", "PHP", "JavaScript", "HTML5", "CSS3"],
+    description:
+      "A custom WordPress travel theme featuring responsive layouts, reusable page components and modern travel-focused website designs.",
+    highlights: [
+      "Custom commercial WordPress theme engineered for travel agencies, tour operators and travel bloggers",
+      "Modular page templates, reusable UI components and responsive mobile-first layouts",
+      "Structured tour catalogs, destination directories and interactive booking inquiry workflows",
+      "Clean, high-performance PHP and CSS3 codebase adhering to WordPress core standards with zero bloat"
+    ],
+    image: "/assets/trail-vista/preview-1600x800.png",
+    gallery: [
+      {
+        title: "Theme Preview (1600x800)",
+        image: "/assets/trail-vista/preview-1600x800.png",
+        aspectRatio: "aspect-[2/1]"
+      },
+      {
+        title: "Desktop Homepage",
+        image: "/assets/trail-vista/homepage-desktop.png",
+        aspectRatio: "aspect-[16/10]"
+      },
+      {
+        title: "Tours Catalog",
+        image: "/assets/trail-vista/tours-catalog.png",
+        aspectRatio: "aspect-[16/10]"
+      },
+      {
+        title: "Tour Detail Page",
+        image: "/assets/trail-vista/tour-detail.png",
+        aspectRatio: "aspect-[16/10]"
+      },
+      {
+        title: "Destinations Directory",
+        image: "/assets/trail-vista/destinations.png",
+        aspectRatio: "aspect-[16/10]"
+      },
+      {
+        title: "Destination Guide",
+        image: "/assets/trail-vista/destination-guide.png",
+        aspectRatio: "aspect-[16/10]"
+      },
+      {
+        title: "Mobile Responsive Layout",
+        image: "/assets/trail-vista/mobile-view.png",
+        aspectRatio: "aspect-[16/10]",
+        objectFit: "contain"
+      }
+    ]
   }
 ];
 
