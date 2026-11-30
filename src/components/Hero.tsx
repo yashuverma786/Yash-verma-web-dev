@@ -131,10 +131,9 @@ export default function Hero() {
                 {/* Image Aspect Box */}
                 <div className="relative aspect-[4/4.5] w-full overflow-hidden">
                   <Image
-                    src={PERSONAL_INFO.avatar}
+                    src="/assets/yash-verma.jpg"
                     alt="Yash Verma — Web Developer specializing in WordPress, React and Next.js"
                     fill
-                    unoptimized
                     priority
                     className="w-full h-full object-cover"
                     style={{

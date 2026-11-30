@@ -63,7 +63,7 @@ export const PERSONAL_INFO = {
   linkedIn: "https://www.linkedin.com/in/yash-verma-webdeveloper/",
   gitHub: "https://github.com/yashuverma786",
   education: "Bachelor of Computer Administration (BCA) — IGNOU (Pursuing)",
-  avatar: "/assets/WhatsApp Image 2026-11-23 at 3.16.19 PM.jpeg",
+  avatar: "/assets/yash-verma.jpg",
   avatarSecondary: "/assets/yash-verma-2.jpg",
 };
 
