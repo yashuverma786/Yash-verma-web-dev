@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X, Sun, Moon, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
@@ -21,6 +21,39 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    setServicesDropdownOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    timeoutRef.current = setTimeout(() => {
+      setServicesDropdownOpen(false);
+    }, 200);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setServicesDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,10 +127,18 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
             {/* Services Dropdown */}
-            <div className="relative" onMouseLeave={() => setServicesDropdownOpen(false)}>
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
               <button
-                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                onMouseEnter={() => setServicesDropdownOpen(true)}
+                type="button"
+                onClick={() => {
+                  if (timeoutRef.current) clearTimeout(timeoutRef.current);
+                  setServicesDropdownOpen((prev) => !prev);
+                }}
                 className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all inline-flex items-center space-x-1 ${
                   activeSection === "services"
                     ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40"
@@ -106,29 +147,39 @@ export default function Navbar() {
                 aria-expanded={servicesDropdownOpen}
               >
                 <span>Services</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${servicesDropdownOpen ? "rotate-180" : ""}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    servicesDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
               {servicesDropdownOpen && (
-                <div className="absolute left-0 mt-1 w-64 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl p-2 z-50 animate-fade-in">
-                  <Link
-                    href="/#services"
-                    onClick={(e) => handleNavClick(e, "/#services")}
-                    className="block px-3 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-wider mb-1"
-                  >
-                    All Services Overview
-                  </Link>
-                  <div className="border-t border-slate-100 dark:border-slate-900 my-1" />
-                  {siteConfig.services.map((srv) => (
+                <div
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                  className="absolute left-0 top-full pt-1.5 w-64 z-50 animate-fade-in"
+                >
+                  <div className="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl p-2">
                     <Link
-                      key={srv.slug}
-                      href={srv.path}
-                      onClick={() => setServicesDropdownOpen(false)}
-                      className="block px-3 py-2 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                      href="/#services"
+                      onClick={(e) => handleNavClick(e, "/#services")}
+                      className="block px-3 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-wider mb-1"
                     >
-                      {srv.shortTitle}
+                      All Services Overview
                     </Link>
-                  ))}
+                    <div className="border-t border-slate-100 dark:border-slate-900 my-1" />
+                    {siteConfig.services.map((srv) => (
+                      <Link
+                        key={srv.slug}
+                        href={srv.path}
+                        onClick={() => setServicesDropdownOpen(false)}
+                        className="block px-3 py-2 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                      >
+                        {srv.shortTitle}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
